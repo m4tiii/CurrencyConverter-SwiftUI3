@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State var showExchangeInfo = false;
     var body: some View {
         ZStack{
             Image(.background)
@@ -25,13 +26,37 @@ struct ContentView: View {
                 HStack{
                     VStack{
                         HStack{
+                            Image(.onezloty)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(height: 25)
                             
+                            Text("Zloty")
+                                .font(.headline)
+                                .foregroundStyle(.white)
                         }
+                        Text("For Text Field")
+                            .foregroundStyle(.white)
                     }
+                    
+                    Image(systemName: "equal")
+                        .font(.largeTitle)
+                        .foregroundStyle(.white)
+                        .symbolEffect(.pulse)
+                    
                     VStack{
                         HStack{
+                            Spacer()
                             
+                            Button{
+                                showExchangeInfo.toggle()
+                            } label: {
+                                Image(systemName: "info.circle.fill")
+                                    .font(.largeTitle)
+                                .foregroundStyle(.white)
+                            }
                         }
+                        .padding(.trailing)
                     }
                 }
             }
