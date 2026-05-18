@@ -14,7 +14,14 @@ struct ContentView: View {
                 .resizable()
                 .ignoresSafeArea()
             VStack{
+                Image(.appMain)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 200)
                 
+                Text("Currency Exchange")
+                    .font(.largeTitle)
+                    .foregroundStyle(.white)
                 HStack{
                     VStack{
                         HStack{
