@@ -10,7 +10,9 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         ZStack{
-            //TODO: Add background image
+            Image(.background)
+                .resizable()
+                .ignoresSafeArea()
             VStack{
                 
                 HStack{
