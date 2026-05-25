@@ -22,22 +22,11 @@ struct ExchangeInfo: View {
                     .padding()
                 
                 //Exchange Rates
-                HStack{
-                    //Left Currency Image
-                    Image(.onedollar)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 33)
-                    
-                    //Exchange rate text
-                    Text("1 Dollar = 100 Cents")
-                    
-                    //Right Currency Image
-                    Image(.onecent)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 33)
-                }
+                ExchangeRate(leftImage: .oneeuro, text: "1 Euro = 100 Eurocents", rightImage: .oneeurocent)
+                ExchangeRate(leftImage: .onedollar, text: "1 Dollar = 100 Cents", rightImage: .onecent)
+                ExchangeRate(leftImage: .onezloty, text: "1 Zloty = 100 Grosz", rightImage: .onegrosz)
+                ExchangeRate(leftImage: .oneeuro, text: "1 Euro = 1.08 Dollar", rightImage: .onedollar)
+                ExchangeRate(leftImage: .oneeuro, text: "1 Euro = 4.18 Zloty", rightImage: .onezloty)
                 Button("Done"){
                     
                 }
