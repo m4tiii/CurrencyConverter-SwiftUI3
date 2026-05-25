@@ -2,6 +2,8 @@ import SwiftUI
 
 struct SelectCurrency: View {
     @Environment(\.dismiss) var dismiss
+    
+    @State var selectedCurrency: Currency
     var body: some View {
         ZStack{
             //Parchment background image
@@ -18,8 +20,22 @@ struct SelectCurrency: View {
                 //TODO: Currency icons
                 
                 LazyVGrid(columns: [GridItem(), GridItem(), GridItem()], content: {
-                    ForEach(Currency.allCases){
-                        currency in CurrencyIcon(currencyImage: currency.image, currencyName: currency.name)
+                    ForEach(Currency.allCases){currency in
+                        if self.selectedCurrency == currency{
+                            CurrencyIcon(currencyImage: currency.image, currencyName: currency.name)
+                                .shadow(color: .yellow, radius: 15)
+                                .overlay{
+                                    RoundedRectangle(cornerRadius: 25.0)
+                                        .stroke(lineWidth: 4)
+                                        .opacity(0.6)
+                                }
+                            
+                        }else{
+                            CurrencyIcon(currencyImage: currency.image, currencyName: currency.name)
+                                .onTapGesture {
+                                    selectedCurrency = currency
+                                }
+                        }
                     }
                 })
                 
