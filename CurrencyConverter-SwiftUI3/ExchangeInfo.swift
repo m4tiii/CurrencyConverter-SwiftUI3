@@ -2,6 +2,7 @@
 import SwiftUI
 
 struct ExchangeInfo: View {
+    @Environment(\.dismiss) var dismiss
     var body: some View {
         ZStack{
             Image(.paper)
@@ -28,7 +29,7 @@ struct ExchangeInfo: View {
                 ExchangeRate(leftImage: .oneeuro, text: "1 Euro = 1.08 Dollar", rightImage: .onedollar)
                 ExchangeRate(leftImage: .oneeuro, text: "1 Euro = 4.18 Zloty", rightImage: .onezloty)
                 Button("Done"){
-                    
+                    dismiss()
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(.green)

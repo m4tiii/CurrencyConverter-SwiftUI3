@@ -99,6 +99,7 @@ struct ContentView: View {
                 .background(.black.opacity(0.5))
                 .clipShape(.capsule)
                 
+                Spacer()
                 //TODO: Info button
                 
                 HStack{
@@ -111,7 +112,11 @@ struct ContentView: View {
                             .font(.largeTitle)
                             .foregroundStyle(.white)
                     }
-                }.padding(.trailing)
+                    .padding(.trailing)
+                }
+            }
+            .sheet(isPresented: $showExchangeInfo){
+                ExchangeInfo()
             }
         }
     }
